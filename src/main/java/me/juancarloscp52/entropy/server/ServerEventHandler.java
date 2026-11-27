@@ -73,48 +73,16 @@ public class ServerEventHandler {
 
 
         if (eventCountDown == 0) {
-
             if (currentEvents.size() > 3) {
-
                 if (currentEvents.get(0).hasEnded()) {
                     PlayerLookup.all(server).forEach(serverPlayerEntity ->
                             ServerPlayNetworking.send(serverPlayerEntity, ClientboundRemoveFirst.INSTANCE));
-
+    
                     currentEvents.remove(0);
                 }
             }
-
-
-            if (!noNewEvents) {
-                // Get next Event from chat votes (if enabled) or randomly
-                Optional<Event> event;
-                if (settings.integrations) {
-                    if (voting.events.isEmpty()) {
-                        Entropy.LOGGER.info("[Chat Integrations] No random event available");
-                        event = Optional.empty();
-                    } else {
-                        int winner = voting.getWinner();
-                        if (winner == -1 || winner == 3)    // -1 - no winner, 3 - Random Event : Get Random Event.
-                            event = EventRegistry.getRandomDifferentEvent(currentEvents).map(Holder::value).map(EventType::create);
-                        else    // Get winner
-                            event = Optional.of(voting.events.get(winner));
-                        if (event.isPresent()) {
-                            Entropy.LOGGER.info("[Chat Integrations] Winner event: {}", event.get().getDescription().getString());
-                        } else {
-                            Entropy.LOGGER.info("[Chat Integrations] No selectable event");
-                        }
-                    }
-                } else {
-                    event = EventRegistry.getRandomDifferentEvent(currentEvents).map(Holder::value).map(EventType::create);
-                }
-
-                event.ifPresent(this::runEvent);
-                if (settings.integrations)
-                    voting.newPoll();
-
-                // Reset timer.
-                resetTimer();
-            }
+            
+            triggerRandomEvent(noNewEvents);
         }
 
         // Tick all events.
@@ -130,6 +98,39 @@ public class ServerEventHandler {
 
 
         eventCountDown--;
+    }
+
+    public void triggerRandomEvent(boolean noNewEvents) {
+        if (!noNewEvents) {
+            // Get next Event from chat votes (if enabled) or randomly
+            Optional<Event> event;
+            if (settings.integrations) {
+                if (voting.events.isEmpty()) {
+                    Entropy.LOGGER.info("[Chat Integrations] No random event available");
+                    event = Optional.empty();
+                } else {
+                    int winner = voting.getWinner();
+                    if (winner == -1 || winner == 3)    // -1 - no winner, 3 - Random Event : Get Random Event.
+                        event = EventRegistry.getRandomDifferentEvent(currentEvents).map(Holder::value).map(EventType::create);
+                    else    // Get winner
+                        event = Optional.of(voting.events.get(winner));
+                    if (event.isPresent()) {
+                        Entropy.LOGGER.info("[Chat Integrations] Winner event: {}", event.get().getDescription().getString());
+                    } else {
+                        Entropy.LOGGER.info("[Chat Integrations] No selectable event");
+                    }
+                }
+            } else {
+                event = EventRegistry.getRandomDifferentEvent(currentEvents).map(Holder::value).map(EventType::create);
+            }
+
+            event.ifPresent(this::runEvent);
+            if (settings.integrations)
+                voting.newPoll();
+
+            // Reset timer.
+            resetTimer();
+        }
     }
 
     public boolean runEvent(Event event) {
