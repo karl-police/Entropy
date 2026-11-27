@@ -126,6 +126,8 @@ public class TwitchIntegration extends ListenerAdapter implements Integration {
     @Override
     public void onUnknown(UnknownEvent event) {
         String line = event.getLine();
+        System.out.println("[onUnknown]: ", line);
+        
         if (!line.contains(" USERNOTICE ")) return;
     
         // msg-id values
