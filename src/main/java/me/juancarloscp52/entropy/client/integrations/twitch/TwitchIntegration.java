@@ -17,6 +17,7 @@
 
 package me.juancarloscp52.entropy.client.integrations.twitch;
 
+import me.juancarloscp52.entropy.Entropy;
 import me.juancarloscp52.entropy.client.EntropyClient;
 import me.juancarloscp52.entropy.client.EntropyIntegrationsSettings;
 import me.juancarloscp52.entropy.client.VotingClient;
