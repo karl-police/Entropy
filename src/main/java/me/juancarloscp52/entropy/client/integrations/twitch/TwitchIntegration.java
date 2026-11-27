@@ -18,9 +18,9 @@
 package me.juancarloscp52.entropy.client.integrations.twitch;
 
 import me.juancarloscp52.entropy.Entropy;
-import net.minecraft.client.MinecraftClient;
+import net.minecraft.client.Minecraft;
 import net.minecraft.server.MinecraftServer;
-import net.minecraft.text.Text;
+import net.minecraft.network.chat.Component;
 
 import me.juancarloscp52.entropy.client.EntropyClient;
 import me.juancarloscp52.entropy.client.EntropyIntegrationsSettings;
@@ -148,10 +148,9 @@ public class TwitchIntegration extends ListenerAdapter implements Integration {
 
     private static void debugChat(String msg) {
         MinecraftClient client = MinecraftClient.getInstance();
-        client.execute(() -> {
-            if (client.player != null)
-                client.player.sendMessage(Text.literal("§b[Twitch] " + msg), false);
-        });
+        if (client.player != null) {
+            client.player.sendMessage(Text.literal("§b[Twitch] " + msg), false);
+        }
     }
 
     private void onSubscription() {
