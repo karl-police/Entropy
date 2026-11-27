@@ -35,6 +35,7 @@ import org.pircbotx.hooks.ListenerAdapter;
 import org.pircbotx.hooks.events.JoinEvent;
 import org.pircbotx.hooks.events.MessageEvent;
 import org.pircbotx.hooks.events.PingEvent;
+import org.pircbotx.hooks.events.UnknownEvent;
 
 import javax.net.ssl.SSLSocketFactory;
 import java.io.IOException;
