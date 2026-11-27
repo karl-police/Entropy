@@ -160,7 +160,7 @@ public class TwitchIntegration extends ListenerAdapter implements Integration {
         if (server == null) return;
          System.out.println("[onSubscription]: passed");
         server.execute(() ->
-            Entropy.getInstance().eventHandler.triggerRandomEvent());
+            Entropy.getInstance().eventHandler.triggerRandomEvent(false));
     }
 
     @Override
