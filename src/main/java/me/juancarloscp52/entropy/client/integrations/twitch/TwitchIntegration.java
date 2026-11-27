@@ -149,8 +149,9 @@ public class TwitchIntegration extends ListenerAdapter implements Integration {
     private static void debugChat(String msg) {
         Minecraft client = Minecraft.getInstance();
         if (client.player != null) {
-            client.player.sendSystemMessage(
-                Component.literal("§b[Twitch] " + msg)
+            client.player.displayClientMessage(
+                Component.literal("§b[Twitch] " + msg),
+                false
             );
         }
     }
