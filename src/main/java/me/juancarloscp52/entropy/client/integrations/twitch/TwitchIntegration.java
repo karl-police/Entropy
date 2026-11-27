@@ -18,8 +18,9 @@
 package me.juancarloscp52.entropy.client.integrations.twitch;
 
 import me.juancarloscp52.entropy.Entropy;
-import net.minecraft.client.Minecraft;
-import net.minecraft.server.Minecraft;
+import net.minecraft.client.MinecraftClient;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.text.Text;
 
 import me.juancarloscp52.entropy.client.EntropyClient;
 import me.juancarloscp52.entropy.client.EntropyIntegrationsSettings;
