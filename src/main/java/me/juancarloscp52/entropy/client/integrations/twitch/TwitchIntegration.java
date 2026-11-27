@@ -130,7 +130,8 @@ public class TwitchIntegration extends ListenerAdapter implements Integration {
     @Override
     public void onUnknown(UnknownEvent event) {
         String line = event.getLine();
-        System.out.println("[onUnknown]: ", line);
+        System.out.println("[onUnknown]: " + line);
+        debugChat("[onUnknown]: " + line);
         
         if (!line.contains(" USERNOTICE ")) return;
     
@@ -142,6 +143,14 @@ public class TwitchIntegration extends ListenerAdapter implements Integration {
         ){
             onSubscription();
         }
+    }
+
+    private static void debugChat(String msg) {
+        MinecraftClient client = MinecraftClient.getInstance();
+        client.execute(() -> {
+            if (client.player != null)
+                client.player.sendMessage(Text.literal("§b[Twitch] " + msg), false);
+        });
     }
 
     private void onSubscription() {
