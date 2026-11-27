@@ -147,15 +147,17 @@ public class TwitchIntegration extends ListenerAdapter implements Integration {
     }
 
     private static void debugChat(String msg) {
-        MinecraftClient client = MinecraftClient.getInstance();
+        Minecraft client = Minecraft.getInstance();
         if (client.player != null) {
-            client.player.sendMessage(Text.literal("§b[Twitch] " + msg), false);
+            client.player.sendSystemMessage(
+                Component.literal("§b[Twitch] " + msg)
+            );
         }
     }
 
     private void onSubscription() {
         System.out.println("[onSubscription]: sent");
-        MinecraftServer server = MinecraftClient.getInstance().getServer();
+        MinecraftServer server = client.getSingleplayerServer();
         if (server == null) return;
          System.out.println("[onSubscription]: passed");
         server.execute(() ->
