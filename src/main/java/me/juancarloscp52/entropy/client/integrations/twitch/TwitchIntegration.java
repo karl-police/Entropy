@@ -132,8 +132,8 @@ public class TwitchIntegration extends ListenerAdapter implements Integration {
         if (line.contains("msg-id=sub;")
                 || line.contains("msg-id=resub;")
                 || line.contains("msg-id=submysterygift;")
-                //|| line.contains("msg-id=subgift;"))
-        {
+                //|| line.contains("msg-id=subgift;")
+        ){
             onSubscription();
         }
     }
