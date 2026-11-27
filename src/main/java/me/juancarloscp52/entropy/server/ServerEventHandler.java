@@ -82,7 +82,9 @@ public class ServerEventHandler {
                 }
             }
             
-            triggerRandomEvent(noNewEvents);
+            if (!settings.subTriggerOnly) {
+                triggerRandomEvent(noNewEvents);
+            }
         }
 
         // Tick all events.
