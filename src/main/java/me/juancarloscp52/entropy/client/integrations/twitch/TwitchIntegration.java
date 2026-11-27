@@ -123,6 +123,28 @@ public class TwitchIntegration extends ListenerAdapter implements Integration {
     }
 
     @Override
+    public void onUnknown(UnknownEvent event) {
+        String line = event.getLine();
+        if (!line.contains(" USERNOTICE ")) return;
+    
+        // msg-id values
+        if (line.contains("msg-id=sub;")
+                || line.contains("msg-id=resub;")
+                || line.contains("msg-id=submysterygift;")
+                //|| line.contains("msg-id=subgift;"))
+        {
+            onSubscription();
+        }
+    }
+
+    private void onSubscription() {
+        MinecraftServer server = MinecraftClient.getInstance().getServer();
+        if (server == null) return;
+        server.execute(() ->
+            Entropy.getInstance().eventHandler.triggerRandomEvent());
+    }
+
+    @Override
     public void sendPoll(int voteID, List<Component> events) {
 
         int altOffset = voteID % 2 == 0 ? 4 : 0;
