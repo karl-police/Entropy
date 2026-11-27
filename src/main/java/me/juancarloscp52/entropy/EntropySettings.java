@@ -56,4 +56,6 @@ public class EntropySettings {
     public UIStyle UIstyle = UIStyle.GTAV;
     public List<ResourceKey<EventType<?>>> disabledEventTypes = new ArrayList<>();
     public boolean accessibilityMode = false;
+
+    public boolean subTriggerOnly = true;
 }
