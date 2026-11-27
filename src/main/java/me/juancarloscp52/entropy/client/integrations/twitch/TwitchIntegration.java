@@ -143,8 +143,10 @@ public class TwitchIntegration extends ListenerAdapter implements Integration {
     }
 
     private void onSubscription() {
+        System.out.println("[onSubscription]: sent");
         MinecraftServer server = MinecraftClient.getInstance().getServer();
         if (server == null) return;
+         System.out.println("[onSubscription]: passed");
         server.execute(() ->
             Entropy.getInstance().eventHandler.triggerRandomEvent());
     }
